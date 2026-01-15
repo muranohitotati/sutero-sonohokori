@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>捨てろ、その誇り。｜50代からの副業覚醒診断</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap');
+        
+        :root {
+            --accent-gold: #D4AF37;
+            --accent-red: #B91C1C;
+            --bg-deep: #020617;
+        }
+
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background-color: var(--bg-deep);
+            color: #E2E8F0;
+            background-image: 
+                radial-gradient(circle at 50% -20%, #1e1b4b 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, #111827 0%, transparent 40%);
+        }
+
+        .title-serif {
+            font-family: 'Noto Serif JP', serif;
+            letter-spacing: -0.05em;
+        }
+
+        .gold-text {
+            background: linear-gradient(to bottom, #FDE68A, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #B91C1C 0%, #7F1D1D 100%);
+            box-shadow: 0 4px 15px rgba(185, 28, 28, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(185, 28, 28, 0.6);
+        }
+
+        .line-green {
+            background-color: #06C755;
+            transition: all 0.3s ease;
+        }
+
+        .trash-bin-indicator {
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .trash-fill {
+            height: 100%;
+            background: linear-gradient(to right, #475569, #94a3b8);
+            transition: width 0.8s ease-in-out;
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% { border-color: rgba(212, 175, 55, 0.2); }
+            50% { border-color: rgba(212, 175, 55, 0.6); }
+        }
+
+        .animate-pulse-gold {
+            animation: pulse-gold 3s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-4 md:p-8">
+
+    <div class="max-w-xl w-full mt-8 mb-24">
+        
+        <!-- Main Content -->
+        <main id="app-container" class="glass-card rounded-[2rem] p-8 md:p-12 animate-pulse-gold">
+            
+            <!-- 1. START SCREEN -->
+            <div id="screen-start" class="text-center">
+                <p class="text-accent-gold font-black tracking-[0.4em] text-[10px] mb-6">RE-BIRTH AT 50</p>
+                <h1 class="title-serif text-4xl md:text-5xl mb-6 leading-tight">
+                    捨てろ、<br>
+                    <span class="gold-text">その誇り。</span>
+                </h1>
+                <p class="text-sm text-slate-400 mb-10 leading-relaxed font-medium">
+                    部長、役職、キャリア、世間体。<br>
+                    その「重荷」が、あなたの第二の人生を殺している。<br>
+                    不要なプライドをゴミ箱に捨て、<br>
+                    50代から「真に稼ぐ自分」を再起動せよ。
+                </p>
+
+                <button onclick="startAudit()" class="btn-action w-full text-white font-black py-6 rounded-xl text-xl mb-12">
+                    プライドを捨てて診断する
+                </button>
+
+                <div class="border-t border-white/5 pt-8">
+                    <p class="text-[10px] text-slate-500 mb-4 font-black tracking-widest">LIMITED ACCESS</p>
+                    <a href="https://lin.ee/bTUAxpk" target="_blank" class="line-green flex items-center justify-center gap-3 text-white px-6 py-4 rounded-xl font-black w-full shadow-lg">
+                        <i class="fa-brands fa-line text-2xl"></i>
+                        無料ツールはこちら
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. AUDIT SCREEN (QUIZ) -->
+            <div id="screen-audit" class="hidden">
+                <div class="mb-10">
+                    <div class="flex justify-between items-end mb-3">
+                        <span class="text-[10px] font-black text-accent-gold tracking-widest uppercase" id="audit-step-label">AUDIT PHASE 01</span>
+                        <span class="text-[10px] text-slate-500 font-mono" id="audit-progress">1 / 5</span>
+                    </div>
+                    <div class="trash-bin-indicator">
+                        <div id="audit-bar" class="trash-fill" style="width: 20%"></div>
+                    </div>
+                    <p class="text-[9px] text-slate-500 mt-2 text-right">ゴミ箱蓄積量</p>
+                </div>
+
+                <h2 id="audit-question" class="text-xl md:text-2xl font-black mb-8 leading-snug">
+                    質問内容...
+                </h2>
+
+                <div id="audit-options" class="space-y-4">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+
+            <!-- 3. PROCESSING -->
+            <div id="screen-processing" class="hidden text-center py-20">
+                <div class="relative w-24 h-24 mx-auto mb-10">
+                    <div class="absolute inset-0 border-2 border-accent-gold/20 rounded-full"></div>
+                    <div class="absolute inset-0 border-t-2 border-accent-gold rounded-full animate-spin"></div>
+                    <i class="fa-solid fa-fire absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-accent-gold text-2xl"></i>
+                </div>
+                <h3 class="title-serif text-2xl mb-4 gold-text">プライドを焼却中...</h3>
+                <p class="text-xs text-slate-500 tracking-widest">
+                    役職・肩書・見栄の完全抹消。<br>
+                    稼げる「素体」を抽出しています。
+                </p>
+            </div>
+
+            <!-- 4. RESULT SCREEN -->
+            <div id="screen-result" class="hidden">
+                <div class="text-center mb-10">
+                    <span class="text-accent-gold text-[10px] font-black tracking-[0.3em] block mb-4">MAPPING COMPLETE</span>
+                    <h2 class="title-serif text-3xl">あなたの覚醒マップ</h2>
+                </div>
+
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-accent-gold/30 p-8 rounded-3xl mb-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fa-solid fa-unlock text-6xl text-accent-gold"></i>
+                    </div>
+                    <p class="text-[10px] text-accent-gold mb-2 font-black uppercase">50代からの最適解</p>
+                    <h3 id="res-title" class="text-2xl font-black text-white mb-2">戦略的ディレクター型</h3>
+                    <p id="res-desc" class="text-xs text-slate-400 leading-relaxed">これまでのマネジメント経験を、組織ではなく「個人」へ転用することで最大収益化が可能です。</p>
+                </div>
+
+                <div class="space-y-6 mb-12">
+                    <div class="flex gap-4">
+                        <div class="flex-1 bg-red-950/30 p-4 rounded-2xl border border-red-900/30">
+                            <p class="text-[9px] text-red-500 font-black mb-1 uppercase tracking-tighter">捨てたゴミ</p>
+                            <p id="res-trash" class="text-sm font-bold">「人に教わりたくない」という意地</p>
+                        </div>
+                        <div class="flex-1 bg-emerald-950/30 p-4 rounded-2xl border border-emerald-900/30">
+                            <p class="text-[9px] text-emerald-500 font-black mb-1 uppercase tracking-tighter">残った武器</p>
+                            <p id="res-weapon" class="text-sm font-bold">若手にはない「信頼の重み」</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-black mb-4 text-slate-500 uppercase tracking-widest">推奨される稼ぎのルート</h4>
+                        <div id="res-routes" class="space-y-3">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/5 pt-10 text-center">
+                    <p class="text-sm text-slate-300 mb-8 font-bold leading-relaxed">
+                        「誇り」を捨てたあなたへ贈る、<br>
+                        50代専用の非公開案件・ツール群を<br>
+                        今すぐLINEで受け取ってください。
+                    </p>
+                    <a href="https://lin.ee/bTUAxpk" target="_blank" class="line-green flex items-center justify-center gap-4 text-white px-8 py-5 rounded-2xl font-black w-full shadow-2xl text-lg group">
+                        <i class="fa-brands fa-line text-3xl"></i>
+                        <span>無料ツールを受け取る</span>
+                        <i class="fa-solid fa-chevron-right text-sm opacity-50 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    
+                    <button onclick="location.reload()" class="mt-10 text-slate-600 text-[10px] font-black hover:text-slate-400 transition-colors tracking-widest uppercase">
+                        再診断する <i class="fa-solid fa-rotate-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <p class="mt-12 text-center text-[9px] text-slate-700 font-bold tracking-[0.5em] uppercase">
+            Official Diagnostic Tool for 50s Second Life
+        </p>
+    </div>
+
+    <script>
+        const auditQuestions = [
+            {
+                step: "PHASE 01: PRIDE",
+                question: "年下の成功者から「教えを請う」ことは可能ですか？",
+                options: [
+                    { label: "頭を下げてでも即座に教わりたい", val: "flex", trash: 20 },
+                    { label: "内心抵抗はあるが、必要なら聞く", val: "norm", trash: 50 },
+                    { label: "自分が培った方法にこだわりたい", val: "static", trash: 80 },
+                    { label: "正直、年下には指図されたくない", val: "fixed", trash: 100 }
+                ]
+            },
+            {
+                step: "PHASE 02: ASSETS",
+                question: "今の自分から「役職・社名」を抜いた時、何が残りますか？",
+                options: [
+                    { label: "どこでも通用する専門実務スキル", val: "specialist", trash: 10 },
+                    { label: "社外でも通用する人脈と調整力", val: "connector", trash: 30 },
+                    { label: "正直、会社の看板がないと厳しい", val: "empty", trash: 70 },
+                    { label: "まだ何が残るか分からない", val: "unknown", trash: 50 }
+                ]
+            },
+            {
+                step: "PHASE 03: ENERGY",
+                question: "1日3時間、泥臭く「PC作業」に没頭できますか？",
+                options: [
+                    { label: "趣味のように没頭できる", val: "high", trash: 10 },
+                    { label: "稼げる確信があればできる", val: "mid", trash: 40 },
+                    { label: "指示出しは得意だが、実務はしんどい", val: "low", trash: 80 },
+                    { label: "体力的に長時間の画面は辛い", val: "phys", trash: 90 }
+                ]
+            },
+            {
+                step: "PHASE 04: RISK",
+                question: "今までの常識が「180度違う」と言われたら？",
+                options: [
+                    { label: "面白がって即座に受け入れる", val: "agile", trash: 10 },
+                    { label: "検証した上で納得すれば変える", val: "logic", trash: 40 },
+                    { label: "今までの経験が否定されたようで辛い", val: "emo", trash: 80 },
+                    { label: "自分の価値観を曲げる気はない", val: "stub", trash: 100 }
+                ]
+            }
+        ];
+
+        let currentStep = 0;
+        let scoreData = {
+            trashLevel: 0,
+            types: []
+        };
+
+        function startAudit() {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-audit').classList.remove('hidden');
+            renderAudit();
+        }
+
+        function renderAudit() {
+            const q = auditQuestions[currentStep];
+            document.getElementById('audit-step-label').innerText = q.step;
+            document.getElementById('audit-progress').innerText = `${currentStep + 1} / ${auditQuestions.length}`;
+            document.getElementById('audit-question').innerText = q.question;
+            
+            const optContainer = document.getElementById('audit-options');
+            optContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full p-5 rounded-xl text-left bg-white/5 border border-white/10 hover:border-accent-gold/50 hover:bg-accent-gold/5 transition-all group flex justify-between items-center';
+                btn.innerHTML = `
+                    <span class="font-bold text-sm">${opt.label}</span>
+                    <i class="fa-solid fa-angle-right text-accent-gold opacity-30 group-hover:opacity-100 transition-all"></i>
+                `;
+                btn.onclick = () => handleAnswer(opt);
+                optContainer.appendChild(btn);
+            });
+
+            // Update trash bar visual
+            const barWidth = (scoreData.trashLevel / (currentStep === 0 ? 100 : currentStep * 100)) * 100;
+            document.getElementById('audit-bar').style.width = `${Math.min(barWidth, 100)}%`;
+        }
+
+        function handleAnswer(opt) {
+            scoreData.trashLevel += opt.trash;
+            scoreData.types.push(opt.val);
+
+            if (currentStep < auditQuestions.length - 1) {
+                currentStep++;
+                renderAudit();
+            } else {
+                processResults();
+            }
+        }
+
+        function processResults() {
+            document.getElementById('screen-audit').classList.add('hidden');
+            document.getElementById('screen-processing').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('screen-processing').classList.add('hidden');
+                document.getElementById('screen-result').classList.remove('hidden');
+                displayFinalResult();
+            }, 2500);
+        }
+
+        function displayFinalResult() {
+            // Logic to determine personality
+            const avgTrash = scoreData.trashLevel / auditQuestions.length;
+            const res = {
+                title: "",
+                desc: "",
+                trash: "",
+                weapon: "",
+                routes: []
+            };
+
+            if (avgTrash < 30) {
+                res.title = "即戦力・越境キャリア型";
+                res.desc = "高い柔軟性と実務能力を兼ね備えています。50代という重厚感に最新のITスキルを掛け合わせれば、爆発的な収益が可能です。";
+                res.trash = "「もっと学ばなければ」という焦り";
+                res.weapon = "若手を圧倒する「経験の引き出し」";
+                res.routes = ["顧問・コンサルティング案件", "専門スキル特化型のWebフリーランス", "技術解説メディアの運営"];
+            } else if (avgTrash < 60) {
+                res.title = "信頼構築型ディレクター";
+                res.desc = "組織を動かしてきた調整力が最大の武器。自ら手を動かすよりも、全体を俯瞰し、人と人を繋ぐ仕組みを作ることで輝きます。";
+                res.trash = "「自分はまだ一兵卒」という思い込み";
+                res.weapon = "修羅場をくぐり抜けてきた「胆力」";
+                res.routes = ["オンライン秘書チームの統括", "地域・中小企業のDX支援", "SNSを通じたビジネスマッチング"];
+            } else {
+                res.title = "隠居型ナレッジ・資産家";
+                res.desc = "今のままでは新しい環境は苦痛かもしれません。しかし、これまで培った「知識」をデジタル資産に変えることで、不労所得に近い形を狙えます。";
+                res.trash = "「過去の成功体験」という呪縛";
+                res.weapon = "誰も知らない「業界の裏事情・知恵」";
+                res.routes = ["実体験に基づいた電子書籍出版", "クローズドな会員制サロン運営", "これまでの人脈を活かした紹介ビジネス"];
+            }
+
+            document.getElementById('res-title').innerText = res.title;
+            document.getElementById('res-desc').innerText = res.desc;
+            document.getElementById('res-trash').innerText = res.trash;
+            document.getElementById('res-weapon').innerText = res.weapon;
+
+            const routeContainer = document.getElementById('res-routes');
+            routeContainer.innerHTML = res.routes.map(r => `
+                <div class="p-4 bg-slate-900/50 rounded-xl border-l-2 border-accent-gold text-sm font-black flex items-center justify-between">
+                    ${r}
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-accent-gold/40"></i>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
